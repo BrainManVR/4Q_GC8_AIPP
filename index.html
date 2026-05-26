@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIPP Modules 8 & 9</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom 3D Card Flip Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .flipped {
+            transform: rotateY(180deg);
+        }
+        
+        /* Font size rules to avoid line-splitting on crucial words and keeping healthy padding */
+        .card-text-container {
+            padding: 1.5rem; /* Equivalent to a thick border space of letter 'a' */
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 font-sans transition-colors duration-300">
+
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col min-h-screen justify-between">
+        
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <div class="inline-block bg-emerald-100 text-emerald-800 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider mb-2">
+                Workshop Icebreaker
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+                AIPP Modules 8 & 9
+            </h1>
+            <p class="text-md md:text-lg text-slate-600 mt-2 max-w-2xl mx-auto font-medium">
+                Click on the cards to flip them and test your knowledge!
+            </p>
+            
+            <!-- Dynamic Score/Progress Tracker -->
+            <div class="mt-4 inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-slate-200">
+                <span class="flex h-3 w-3 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <span class="text-xs font-semibold text-slate-700" id="progress-text">
+                    0 of 4 Cards Revealed
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Cards Grid -->
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto w-full mb-8">
+            
+            <!-- Card 1 -->
+            <div class="perspective-1000 h-64 sm:h-56 cursor-pointer group" onclick="toggleCard(this)">
+                <div class="card-inner transform-style-3d transition-transform duration-500 relative w-full h-full shadow-md hover:shadow-lg rounded-2xl">
+                    <!-- Front (Question) -->
+                    <div class="card-front absolute w-full h-full backface-hidden bg-white border-2 border-emerald-600 rounded-2xl card-text-container flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold text-emerald-600 tracking-wider uppercase">Question 1</span>
+                            <span class="text-xs text-slate-400">Click to reveal</span>
+                        </div>
+                        <p class="text-emerald-700 text-md sm:text-lg font-bold leading-snug my-auto select-none">
+                            How many words exactly is your Module 8 project report?
+                        </p>
+                        <div class="text-right">
+                            <span class="inline-block bg-emerald-50 text-emerald-700 p-1.5 rounded-full">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Back (Answer) -->
+                    <div class="card-back absolute w-full h-full backface-hidden bg-emerald-700 text-white rounded-2xl rotate-y-180 card-text-container flex flex-col justify-between border-2 border-emerald-800">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Answer 1</span>
+                            <span class="text-xs text-emerald-300">Click to hide</span>
+                        </div>
+                        <p class="text-lg sm:text-xl font-extrabold tracking-wide leading-snug my-auto select-none">
+                            Answer: 1,300 words.
+                        </p>
+                        <div class="text-left">
+                            <span class="inline-block bg-emerald-800 text-white p-1.5 rounded-full">
+                                <svg class="w-4 h-4 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="perspective-1000 h-64 sm:h-56 cursor-pointer group" onclick="toggleCard(this)">
+                <div class="card-inner transform-style-3d transition-transform duration-500 relative w-full h-full shadow-md hover:shadow-lg rounded-2xl">
+                    <!-- Front (Question) -->
+                    <div class="card-front absolute w-full h-full backface-hidden bg-white border-2 border-emerald-600 rounded-2xl card-text-container flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold text-emerald-600 tracking-wider uppercase">Question 2</span>
+                            <span class="text-xs text-slate-400">Click to reveal</span>
+                        </div>
+                        <p class="text-emerald-700 text-md sm:text-lg font-bold leading-snug my-auto select-none">
+                            How many minutes long is your presentation for the Module 9 Group Coaching?
+                        </p>
+                        <div class="text-right">
+                            <span class="inline-block bg-emerald-50 text-emerald-700 p-1.5 rounded-full">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Back (Answer) -->
+                    <div class="card-back absolute w-full h-full backface-hidden bg-emerald-700 text-white rounded-2xl rotate-y-180 card-text-container flex flex-col justify-between border-2 border-emerald-800">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Answer 2</span>
+                            <span class="text-xs text-emerald-300">Click to hide</span>
+                        </div>
+                        <p class="text-lg sm:text-xl font-extrabold tracking-wide leading-snug my-auto select-none">
+                            Answer: 10 minutes.
+                        </p>
+                        <div class="text-left">
+                            <span class="inline-block bg-emerald-800 text-white p-1.5 rounded-full">
+                                <svg class="w-4 h-4 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="perspective-1000 h-64 sm:h-56 cursor-pointer group" onclick="toggleCard(this)">
+                <div class="card-inner transform-style-3d transition-transform duration-500 relative w-full h-full shadow-md hover:shadow-lg rounded-2xl">
+                    <!-- Front (Question) -->
+                    <div class="card-front absolute w-full h-full backface-hidden bg-white border-2 border-emerald-600 rounded-2xl card-text-container flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold text-emerald-600 tracking-wider uppercase">Question 3</span>
+                            <span class="text-xs text-slate-400">Click to reveal</span>
+                        </div>
+                        <p class="text-emerald-700 text-md sm:text-lg font-bold leading-snug my-auto select-none">
+                            In your actual EPA, how long will the examiner expect your presentation to be?
+                        </p>
+                        <div class="text-right">
+                            <span class="inline-block bg-emerald-50 text-emerald-700 p-1.5 rounded-full">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Back (Answer) -->
+                    <div class="card-back absolute w-full h-full backface-hidden bg-emerald-700 text-white rounded-2xl rotate-y-180 card-text-container flex flex-col justify-between border-2 border-emerald-800">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Answer 3</span>
+                            <span class="text-xs text-emerald-300">Click to hide</span>
+                        </div>
+                        <p class="text-lg sm:text-xl font-extrabold tracking-wide leading-snug my-auto select-none">
+                            Answer: 15 minutes.
+                        </p>
+                        <div class="text-left">
+                            <span class="inline-block bg-emerald-800 text-white p-1.5 rounded-full">
+                                <svg class="w-4 h-4 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="perspective-1000 h-64 sm:h-56 cursor-pointer group" onclick="toggleCard(this)">
+                <div class="card-inner transform-style-3d transition-transform duration-500 relative w-full h-full shadow-md hover:shadow-lg rounded-2xl">
+                    <!-- Front (Question) -->
+                    <div class="card-front absolute w-full h-full backface-hidden bg-white border-2 border-emerald-600 rounded-2xl card-text-container flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold text-emerald-600 tracking-wider uppercase">Question 4</span>
+                            <span class="text-xs text-slate-400">Click to reveal</span>
+                        </div>
+                        <p class="text-emerald-700 text-md sm:text-lg font-bold leading-snug my-auto select-none">
+                            How many hours should you set aside to design and edit your presentation slides?
+                        </p>
+                        <div class="text-right">
+                            <span class="inline-block bg-emerald-50 text-emerald-700 p-1.5 rounded-full">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Back (Answer) -->
+                    <div class="card-back absolute w-full h-full backface-hidden bg-emerald-700 text-white rounded-2xl rotate-y-180 card-text-container flex flex-col justify-between border-2 border-emerald-800">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Answer 4</span>
+                            <span class="text-xs text-emerald-300">Click to hide</span>
+                        </div>
+                        <p class="text-base sm:text-lg font-extrabold tracking-wide leading-snug my-auto select-none">
+                            Answer: Approximately 3.5 to 4 hours.
+                        </p>
+                        <div class="text-left">
+                            <span class="inline-block bg-emerald-800 text-white p-1.5 rounded-full">
+                                <svg class="w-4 h-4 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Control Actions Footer -->
+        <footer class="text-center mt-4">
+            <div class="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto">
+                <button onclick="revealAll(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition duration-250 shadow-md transform active:scale-95 flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    Reveal All Answers
+                </button>
+                <button onclick="revealAll(false)" class="bg-white hover:bg-slate-100 text-emerald-700 border border-emerald-600 font-bold py-3 px-6 rounded-xl transition duration-250 shadow-sm transform active:scale-95 flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 4.75H18"></path></svg>
+                    Reset All Cards
+                </button>
+            </div>
+            <p class="text-xs text-slate-400 mt-6 font-medium">
+                Created with excellence for EdTech Workshop icebreakers.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        function toggleCard(cardWrapper) {
+            const inner = cardWrapper.querySelector('.card-inner');
+            inner.classList.toggle('flipped');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const allInners = document.querySelectorAll('.card-inner');
+            let revealedCount = 0;
+            allInners.forEach(inner => {
+                if (inner.classList.contains('flipped')) {
+                    revealedCount++;
+                }
+            });
+
+            const text = document.getElementById('progress-text');
+            if (revealedCount === 4) {
+                text.textContent = "🎉 All 4 Cards Revealed!";
+                text.classList.add('text-emerald-600');
+            } else {
+                text.textContent = `${revealedCount} of 4 Cards Revealed`;
+                text.classList.remove('text-emerald-600');
+            }
+        }
+
+        function revealAll(shouldReveal) {
+            const allInners = document.querySelectorAll('.card-inner');
+            allInners.forEach(inner => {
+                if (shouldReveal) {
+                    inner.classList.add('flipped');
+                } else {
+                    inner.classList.remove('flipped');
+                }
+            });
+            updateProgress();
+        }
+    </script>
+</body>
+</html>
